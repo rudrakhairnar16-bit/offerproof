@@ -21,4 +21,4 @@ docs/PROGRESS.md
 docs/EXPLAIN.md
 docs/VOICEOVER.md
 real/
-holdout/
+tests/holdout/holdout.md
