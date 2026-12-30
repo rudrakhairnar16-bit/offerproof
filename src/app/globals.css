@@ -1,0 +1,22 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ink: #14213D;
+  --paper: #F7F9FC;
+  --brand: #2457D6;
+  --danger: #C62828;
+  --warn: #A86200;
+  --ok: #1F7A4D;
+}
+body { background: #05070d; color: #e8ecf4; font-family: "Anek Latin", "Anek Devanagari", system-ui, sans-serif; }
+h1,h2,h3 { font-family: "Bricolage Grotesque", system-ui, sans-serif; }
+@keyframes scanline {
+  0% { transform: translateY(-10px); }
+  100% { transform: translateY(260px); }
+}
+.animate-scan { animation: scanline 2.4s linear infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .animate-scan { animation: none; }
+}
