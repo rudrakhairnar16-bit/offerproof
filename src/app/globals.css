@@ -3,20 +3,93 @@
 @tailwind utilities;
 
 :root {
-  --ink: #14213D;
-  --paper: #F7F9FC;
-  --brand: #2457D6;
-  --danger: #C62828;
-  --warn: #A86200;
-  --ok: #1F7A4D;
+  --mercury-dark: #171721;
+  --mercury-dark-raised: #1e1e2a;
+  --mercury-indigo: #5266eb;
+  --mercury-indigo-hover: #4355d6;
+  --mercury-periwinkle: #9cb4e8;
+  --mercury-text-dark: #ededf3;
+  --mercury-muted-dark: #a1a1b5;
+
+  --bg: #f5efe6;
+  --surface: #faf6f0;
+  --surface-subtle: #ede4d8;
+  --border: rgba(60, 45, 30, 0.12);
+  --border-strong: rgba(60, 45, 30, 0.24);
+  --text: #1c1917;
+  --muted: #57534e;
+  --subtle: #78716c;
+  --accent: #5266eb;
+  --risk: #dc2626;
+  --caution: #d97706;
+  --clear: #059669;
 }
-body { background: #05070d; color: #e8ecf4; font-family: "Anek Latin", "Anek Devanagari", system-ui, sans-serif; }
-h1,h2,h3 { font-family: "Bricolage Grotesque", system-ui, sans-serif; }
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-display), var(--font-sans), system-ui, sans-serif;
+}
+
+code, pre, .font-mono {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.mercury-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 1px 2px rgba(60, 45, 30, 0.04);
+}
+
+.mercury-card-interactive {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  transition: border-color 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mercury-card-interactive:hover {
+  border-color: var(--border-strong);
+  background: #fdf9f3;
+}
+
+.subtle-grid {
+  background-image: radial-gradient(rgba(60, 45, 30, 0.09) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
 @keyframes scanline {
   0% { transform: translateY(-10px); }
-  100% { transform: translateY(260px); }
+  100% { transform: translateY(220px); }
 }
-.animate-scan { animation: scanline 2.4s linear infinite; }
+
+.animate-scan {
+  animation: scanline 2.4s linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .animate-scan { animation: none; }
+  .animate-scan {
+    animation: none;
+  }
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
 }

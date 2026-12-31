@@ -37,3 +37,8 @@ Every feature below was run, not assumed. Outputs are from the commands shown on
 1. **OCR in Playwright** — tesseract.js downloads its worker/traineddata from a CDN; in the test browser the worker never produced text within 120 s. The OCR code path stays in `extractPdf` (lazy import, try/catch), but it is not covered by an automated passing test. Reported as a skip, not a pass.
 2. **Adversarial rules FN a009** — "Only 2 seats left" urgency handled by the "only N seats" pattern. Model FN on 5 Hinglish/OOD cases; combined resolves all 20 with 0 FP.
 3. **Metrics are synthetic** — 40 tuning + 20 unseen + 40 adversarial, all written for this project. They are not a claim about real-world accuracy.
+
+## Adversarial run
+| Adversarial (n=40) | 1.00 | 0.95 | 0 |
+| Adversarial model | 1.00 | 0.75 | 0 |
+| Adversarial combined | 1.00 | 1.00 | 0 |

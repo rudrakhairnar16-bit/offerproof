@@ -20,13 +20,16 @@ function parseHoldout(): Case[] {
   if (!fence) return [];
   const parsed: unknown = JSON.parse(fence[1]);
   if (!Array.isArray(parsed)) return [];
-  return parsed.map((c: any) => ({
-    id: c.id,
-    label: c.label === "genuine" ? "genuine" : "scam",
-    sender: c.sender ?? null,
-    website: c.website ?? null,
-    text: c.text,
-  }));
+  return parsed.map((item) => {
+    const c = (item && typeof item === "object" ? item : {}) as Record<string, unknown>;
+    return {
+      id: typeof c.id === "string" ? c.id : String(c.id ?? ""),
+      label: c.label === "genuine" ? "genuine" : "scam",
+      sender: typeof c.sender === "string" ? c.sender : null,
+      website: typeof c.website === "string" ? c.website : null,
+      text: typeof c.text === "string" ? c.text : "",
+    };
+  });
 }
 
 const cases = parseHoldout();
